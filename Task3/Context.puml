@@ -1,0 +1,37 @@
+@startuml
+title PropDevelopment Context Diagram
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+Person(owner, "Собственник", "клиент")
+Person(client, "Клиент", "клиент")
+Person(manager, "Менеджер", "Работает с клиентами и объектами недвижимости")
+Person(analyst, "Аналитик", "Оптимизирует процессы, администрирует системы")
+Person(analystBI, "Аналитик-BI", "Анализирует данные, готовит отчетность")
+System(ownerSystem, "Группа сервисов ЖКУ", "Приложение для предоставления услуг собственникам")
+System(clientSystem, "Группа сервисов для клиентов", "Приложение для подбора и бронирования объектов недвижимости")
+System(database, "Хранилище данных", "Единое хранилище данных для всех систем компании")
+
+System_Ext(intercom, "Домофоны", "Внешняя система управления домофонами")
+System_Ext(barrier, "Шлагбаумы", "Внешняя система управления шлагбаумами")
+System_Ext(JKH, "ЖКХ", "Поставщики услуг ЖКХ")
+System_Ext(JKHPayments, "Платежная система", "Оплата услуг ЖКХ")
+System_Ext(StateRegistrations, "Государственные регистрационные органы", "Регистрационные действия с объектами недвижимости")
+
+Rel(owner, ownerSystem, "")
+Rel(client, clientSystem, "")
+Rel(analystBI, database, "Аналитика данных")
+Rel(manager, clientSystem, "Работа с клиентами и недвижимостью")
+Rel(analyst, ownerSystem, "Аналитика данных")
+Rel(analyst, clientSystem, "Аналитика данных")
+Rel(ownerSystem, database, "Хранение данных")
+Rel(clientSystem, database, "Хранение данных")
+Rel(ownerSystem, intercom, "Управление домофоном")
+Rel(ownerSystem, barrier, "Управление шлагбаумами")
+Rel(ownerSystem, JKH, "Пользование услугами ЖКХ")
+Rel(ownerSystem, JKHPayments, "Проведение платежей")
+Rel(clientSystem, StateRegistrations, "Проведение регистрации")
+
+@enduml
